@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "submission" / "AI_Pictionary_code.zip"
-SKIP_FOLDERS = {".venv", "__pycache__", "submission", "report", "outputs", ".claude"}
+SKIP_FOLDERS = {".git", ".venv", "__pycache__", "submission", "report", "outputs", ".claude"}
 # only used to write the report on our own computer
 SKIP_FILES = {"build_report.py", "report_discussion.py", "build_viva.py", "docx_helpers.py", "export_pdf.ps1",
               "kaggle_run.py", "make_zip.py", "all_categories.txt", "plot_lr_check.py"}

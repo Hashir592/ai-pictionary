@@ -17,6 +17,7 @@
 # ## Settings
 
 # %%
+# KEY POINT (settings): all the numbers you may want to change are in this cell.
 QUICK = False   # True = tiny run only to check that the code works
 
 CATEGORIES = [
@@ -31,12 +32,12 @@ CATEGORIES = [
     "mushroom", "octopus", "owl", "palm tree", "pants", "penguin", "pig", "pineapple", "pizza", "rabbit",
     "rainbow", "sailboat", "scissors", "shark", "shoe", "smiley face", "snail", "snake", "snowman", "star",
 ]
-PER_CLASS = 5000                 # drawings per category
-SEED = 42
-BATCH_SIZE = 512
+PER_CLASS = 5000                 # KEY POINT (dataset size): drawings per category (100 x 5,000 = 500,000)
+SEED = 42                        # fixed seed: the split and the results can be repeated
+BATCH_SIZE = 512                 # KEY POINT (batch size): drawings used for one weight update
 OPTIMIZER_EPOCHS = 10            # Experiment 2
-EPOCHS = 20                      # Experiments 1, 4 and the improvement
-LR_CHOICES = {
+EPOCHS = 20                      # KEY POINT (epochs): Experiments 1, 4 and the improvement
+LR_CHOICES = {                   # KEY POINT (learning rates): the values tried for each optimizer
     "SGD": [0.1, 0.3, 1.0],
     "SGD + momentum": [0.03, 0.1, 0.3],
     "Adam": [0.0003, 0.001, 0.003],
@@ -64,6 +65,7 @@ from torch import nn
 
 OUT = "/kaggle/working" if os.path.isdir("/kaggle/working") else "outputs"
 os.makedirs(OUT, exist_ok=True)
+# KEY POINT (CPU or GPU): the notebook uses the GPU when there is one, otherwise the CPU
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
@@ -144,6 +146,7 @@ def save_figure(name):
 # (`recognized = true`), which removes many empty or unfinished ones.
 
 # %%
+# KEY POINT (where the dataset comes from): Google's public Quick, Draw! files, one file per category
 BASE_URL = "https://storage.googleapis.com/quickdraw_dataset/full/simplified/"
 
 
@@ -155,7 +158,7 @@ def download_category(name):
             with urllib.request.urlopen(BASE_URL + urllib.parse.quote(name) + ".ndjson", timeout=60) as response:
                 for line in response:
                     record = json.loads(line)
-                    if not record["recognized"]:
+                    if not record["recognized"]:     # KEY POINT (cleaning): skip drawings the game did not recognise
                         continue
                     packed, n = pack(record["drawing"])
                     if n < 2:
@@ -254,6 +257,7 @@ print("category:", CATEGORIES[all_labels[example]], "| points:", all_lengths[exa
 print(pd.DataFrame(features[0, :8].numpy(), columns=["x", "y", "dx", "dy", "pen_up"]).round(3).to_string())
 
 # %%
+# KEY POINT (train / validation / test split): 70% / 15% / 15% inside every category, same split for all models
 split_rng = np.random.default_rng(SEED)
 train_ids, val_ids, test_ids = [], [], []
 for label in range(len(CATEGORIES)):
@@ -281,6 +285,7 @@ print(results["split"])
 # ## Training and evaluation functions
 
 # %%
+# KEY POINT (loss function): cross-entropy. It also applies the softmax, so the models output raw scores.
 loss_function = nn.CrossEntropyLoss()
 
 
@@ -299,6 +304,7 @@ def predict(model, data, fraction=1.0):
 
 
 def evaluate(model, data, fraction=1.0):
+    """KEY POINT (evaluation): loss, accuracy and top-3 accuracy of a model on a data part."""
     scores = predict(model, data, fraction)
     labels = data[2]
     top3 = scores.topk(3, dim=1).indices
@@ -310,9 +316,12 @@ def evaluate(model, data, fraction=1.0):
 
 
 def train_model(model, optimizer, epochs, cosine=False, augment=False, label=""):
-    """Train and record loss/accuracy after every epoch. Keeps the best validation weights."""
+    """KEY POINT (the training loop): train and record loss/accuracy after every epoch.
+    Keeps the best validation weights.
+    """
     points, lengths, labels = train_data
     steps_per_epoch = len(points) // BATCH_SIZE
+    # KEY POINT (learning-rate schedule): cosine = the learning rate falls smoothly to zero
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, epochs * steps_per_epoch) if cosine else None
     history, best_accuracy, best_weights = [], -1.0, None
     order_rng = torch.Generator().manual_seed(SEED)
@@ -325,18 +334,19 @@ def train_model(model, optimizer, epochs, cosine=False, augment=False, label="")
         for step in range(steps_per_epoch):
             ids = order[step * BATCH_SIZE:(step + 1) * BATCH_SIZE]
             batch_points, batch_lengths, batch_labels = points[ids].float(), lengths[ids], labels[ids]
-            if augment:   # the improvement: half of the drawings are cut off at a random place
+            if augment:   # KEY POINT (our improvement): half of the drawings are cut off at a random place
                 fraction = torch.rand(len(ids), device=ids.device) * 0.85 + 0.15
                 keep_whole = torch.rand(len(ids), device=ids.device) < 0.5
                 fraction = torch.where(keep_whole, torch.ones_like(fraction), fraction)
                 batch_points, batch_lengths = cut_drawings(batch_points, batch_lengths, fraction)
 
-            scores = model(batch_points, batch_lengths)
-            loss = loss_function(scores, batch_labels)
-            optimizer.zero_grad()
-            loss.backward()
+            # KEY POINT (one training step): forward -> loss -> backward -> optimizer step
+            scores = model(batch_points, batch_lengths)         # 1. forward pass: the model guesses
+            loss = loss_function(scores, batch_labels)          # 2. loss: how wrong the guesses are
+            optimizer.zero_grad()                               # clear the old gradients
+            loss.backward()                                     # 3. backward pass: gradients of every weight
             nn.utils.clip_grad_norm_(model.parameters(), 1.0)   # keeps training stable
-            optimizer.step()
+            optimizer.step()                                    # 4. the optimizer changes the weights
             if scheduler:
                 scheduler.step()
             total_loss += loss.detach()
@@ -352,7 +362,7 @@ def train_model(model, optimizer, epochs, cosine=False, augment=False, label="")
         history.append(row)
         print(f"{label} epoch {epoch:2d}/{epochs} | train loss {row['train_loss']:.3f} acc {row['train_accuracy']:5.1f}% "
               f"| val loss {row['val_loss']:.3f} acc {row['val_accuracy']:5.1f}% | {train_seconds:.0f} s", flush=True)
-        if validation["accuracy"] > best_accuracy:
+        if validation["accuracy"] > best_accuracy:     # KEY POINT (best model): remember the best validation epoch
             best_accuracy = validation["accuracy"]
             best_weights = {k: v.detach().clone() for k, v in model.state_dict().items()}
 
@@ -361,6 +371,7 @@ def train_model(model, optimizer, epochs, cosine=False, augment=False, label="")
 
 
 def new_model(name):
+    """KEY POINT (creating a model): same seed = same starting weights, so comparisons are fair."""
     seed_everything()
     return build_model(name, len(CATEGORIES)).to(device)
 
@@ -410,6 +421,7 @@ print(models["LSTM"])
 total, trainable = count_parameters(models["LSTM"])
 print(f"parameters: {total:,} (trainable: {trainable:,})\n")
 
+# KEY POINT (training the baseline): Adam optimizer, learning rate 0.002, cosine schedule
 histories["LSTM"] = train_model(models["LSTM"], torch.optim.Adam(models["LSTM"].parameters(), lr=0.002),
                                 EPOCHS, cosine=True, label="LSTM")
 baseline = evaluate(models["LSTM"], test_data)
@@ -427,11 +439,12 @@ save_results()
 # **Step 1:** a short search (1 epoch) to pick a good learning rate for each optimizer.
 
 # %%
+# KEY POINT (the three optimizers): this is where SGD, SGD + momentum and Adam are created
 def make_optimizer(name, parameters, lr):
     if name == "SGD":
         return torch.optim.SGD(parameters, lr=lr)
     if name == "SGD + momentum":
-        return torch.optim.SGD(parameters, lr=lr, momentum=0.9)
+        return torch.optim.SGD(parameters, lr=lr, momentum=0.9)    # momentum = 0.9
     return torch.optim.Adam(parameters, lr=lr)
 
 
@@ -497,6 +510,7 @@ bench_lengths = torch.from_numpy(all_lengths[train_ids[:BENCH_BATCH]]).long()
 bench_labels = torch.from_numpy(all_labels[train_ids[:BENCH_BATCH]]).long()
 
 
+# KEY POINT (CPU vs GPU timing): the same training steps are timed on the CPU and on the GPU
 def time_training(name, where):
     model = new_model(name).to(where)
     model.train()
@@ -562,6 +576,7 @@ if torch.cuda.is_available():
 # Same split, batch size, optimizer (Adam), cosine learning-rate schedule and number of epochs.
 
 # %%
+# KEY POINT (comparing the models): each is trained with Adam + cosine schedule; this is its learning rate
 LEARNING_RATES = {"BiLSTM": 0.002, "Transformer": 0.001}
 gpu_log = {}
 for name, lr in LEARNING_RATES.items():
@@ -646,6 +661,7 @@ save_results()
 # the model is **overfitting**. If both stay low, it is **underfitting**.
 
 # %%
+# KEY POINT (overfitting check): training curves (blue) against validation curves (orange)
 figure, axes = plt.subplots(2, 3, figsize=(14, 6.4))
 for column, name in enumerate(["LSTM", "BiLSTM", "Transformer"]):
     history = histories[name]
@@ -677,12 +693,14 @@ results["generalisation"] = gap_rows
 # We analyse the model with the best **validation** accuracy (the test set is not used to choose).
 
 # %%
+# KEY POINT (which model we choose): the one with the best VALIDATION accuracy (the test set is not used to choose)
 best_name = max(comparison_rows, key=lambda r: r["val_accuracy"])["model"]
 best_model = models[best_name]
 print("best model on validation:", best_name)
 
 scores = predict(best_model, test_data)
 probability, predicted = (t.cpu().numpy() for t in scores.softmax(1).max(1))
+# KEY POINT (error analysis): the confusion matrix counts which category was guessed as which
 matrix = confusion_matrix(test_labels, predicted, labels=range(len(CATEGORIES)))
 per_class = matrix.diagonal() / matrix.sum(1) * 100
 
@@ -732,6 +750,7 @@ save_figure("predictions.png")
 # and re-scaled. Same architecture, optimizer, data and number of epochs as before.
 
 # %%
+# KEY POINT (our improvement): same model and settings as before, but augment=True (cut-off drawings)
 models["improved"] = new_model(best_name)
 histories["improved"] = train_model(models["improved"],
                                     torch.optim.Adam(models["improved"].parameters(), lr=LEARNING_RATES.get(best_name, 0.002)),
@@ -797,6 +816,7 @@ save_figure("step_by_step.png")
 # # Save everything for the demo app
 
 # %%
+# KEY POINT (saving for the demo): the weights (.pt files) and the category list are what app/server.py loads
 demo_info = {"categories": CATEGORIES, "normal_model": best_name, "improved_model": best_name}
 with open(f"{OUT}/labels.json", "w") as f:
     json.dump(demo_info, f)

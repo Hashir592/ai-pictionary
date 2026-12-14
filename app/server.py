@@ -22,7 +22,7 @@ from strokes import pack, simplify_drawing        # noqa: E402
 
 
 class Predictor:
-    """Loads the trained models once and answers 'what is this drawing?'."""
+    """KEY POINT (the demo's brain): loads the trained models once and answers 'what is this drawing?'."""
 
     def __init__(self, model_folder):
         folder = Path(model_folder)
@@ -32,7 +32,7 @@ class Predictor:
         self.models = {}
         for key, name in self.names.items():
             model = build_model(name, len(self.categories))
-            weights = torch.load(folder / f"{key}.pt", map_location="cpu", weights_only=True)
+            weights = torch.load(folder / f"{key}.pt", map_location="cpu", weights_only=True)   # saved weights from Kaggle
             model.load_state_dict(weights)
             self.models[key] = model.eval()
         checks = folder / "demo_checks.json"
@@ -101,6 +101,7 @@ def create_app(model_folder=ROOT / "models"):
         chosen = random.choice(pool)
         return jsonify(label=chosen["label"], strokes=chosen["strokes"])
 
+    # KEY POINT (live guessing): the drawing page sends the strokes here after every pen movement
     @app.post("/predict")
     def predict():
         body = request.get_json(silent=True) or {}

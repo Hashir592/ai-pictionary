@@ -77,9 +77,9 @@ Useful facts for agents:
 | `notebook/ai_pictionary.ipynb` | All experiments, run on Kaggle (GPU + internet). `ai_pictionary.py` is the same as plain Python |
 | `notebook/lr_check.ipynb` | Small follow-up to the optimizer experiment (higher learning rates) |
 | `results/` | Plots, tables and logs from the real Kaggle run |
-| `results/kaggle/executed_notebook.html` | The notebook **with all its outputs** (open in a browser) |
+| `results/kaggle/executed_notebook.html` | The whole project in one page: all the code **and** all its results (open in a browser). Press Ctrl+F and type `KEY POINT` to jump to the important code |
 | `report/AI_Pictionary_Report.pdf` / `.docx` | The project report (17 pages; cover has blank lines for names) |
-| `report/Viva_Guide.pdf` / `.docx` | Short study guide with likely viva questions and answers |
+| `report/Viva_Complete_Guide.pdf` / `.docx` | Study guide for the viva (23 pages): overview, dataset, models, optimizers, results, code questions, step-by-step presentation plan |
 | `submission/AI_Pictionary_code.zip` | The code-only zip prepared for upload to the lab |
 | `tests/` | Automatic checks (`python run.py --test`) |
 | `tools/` | Helper scripts: build the notebooks, test the page in a browser, draw diagrams, rebuild the report, run Kaggle |
@@ -94,7 +94,8 @@ Useful facts for agents:
 `tools/kaggle_run.py` does the same from the command line with the Kaggle CLI (`pip install kaggle`,
 `kaggle auth login`; set the `KAGGLE_USER` environment variable to your Kaggle username first).
 If you edit `src/` or `notebook/*.py`, rebuild the notebooks with `python tools/build_notebook.py`
-(needs `pip install nbformat`).
+(needs `pip install nbformat`). Comments in the code that start with `KEY POINT` mark the places that matter most
+(settings, data, models, optimizers, training loop, improvement); search for them with Ctrl+F.
 
 ## Data and credits
 

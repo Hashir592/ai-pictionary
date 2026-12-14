@@ -61,7 +61,7 @@ def rdp(points, epsilon=2.0):
 
 
 def simplify_drawing(strokes):
-    """Raw mouse strokes -> the same format as the Quick, Draw! simplified files."""
+    """KEY POINT (preprocessing): raw mouse strokes -> the same format as the Quick, Draw! simplified files."""
     strokes = [np.array(s[:2], dtype=np.float64).T for s in strokes if len(s[0]) > 0]
     if not strokes:
         return []
@@ -88,7 +88,7 @@ def to_points(strokes):
 
 
 def pack(strokes):
-    """Fixed-size array (MAX_POINTS, 3) plus the number of real points."""
+    """KEY POINT (padding): fixed-size array (MAX_POINTS, 3) plus the number of real points."""
     points = to_points(strokes)
     packed = np.zeros((MAX_POINTS, 3), dtype=np.uint8)
     packed[:len(points)] = points
