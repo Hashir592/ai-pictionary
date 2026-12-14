@@ -787,7 +787,7 @@ def build(results_folder, out_folder, make_pdf=True):
     w.heading("Why one file is enough", level=2)
     w.text("The notebook page is the whole project in one place: all the code (with the KEY POINT comments), "
            "including model.py and strokes.py, **and** all the results (tables and graphs) from the real Kaggle run. "
-           "You can scroll from top to bottom, and use Ctrl+F to jump to any part.")
+           "You can scroll from top to bottom, and use Ctrl+F to jump to any part. The page works without internet.")
     w.heading("The order and what to say (about 12 to 15 minutes)", level=2)
     w.table(["Step", "Where (tab 2: Ctrl+F)", "What to say", "Time"], [
         ["1. Overview", "Top of the page", "Use the box in Part 1. Name the problem, the data and the three models in one minute.", "1 min"],
@@ -812,6 +812,22 @@ def build(results_folder, out_folder, make_pdf=True):
         "Stay on tab 2 and press **Ctrl+F**, then type the words from Part 11 (for example KEY POINT (the training loop)).",
         "For the demo code, open app/server.py (ready in a text editor) and point at the Predictor class.",
         "If you are asked to change something, **point at the line and explain** (Part 13). Do not retrain.",
+    ])
+    w.heading("If she says: do not open it like this, open it in VS Code", level=2)
+    w.bullets([
+        "Before the viva: open VS Code, click **File > Open Folder** and choose the project folder (AI_Pictionary). "
+        "Then the left side (Explorer) shows every file.",
+        "**Main file: notebook/ai_pictionary.ipynb.** It is the whole project code in one file, in the same order as "
+        "the experiments, and it already contains the model code (model.py) and the preprocessing code (strokes.py) as cells. "
+        "Press **Ctrl+F** and type KEY POINT to jump to the important places (Part 11).",
+        "The same code as a plain Python file is **notebook/ai_pictionary.py** (easier to read, cells are separated by # %%). "
+        "Use it if the notebook view is slow. In that file the models are not copied: open **src/model.py** and **src/strokes.py** for them.",
+        "For the demo code open **app/server.py**.",
+        "Press **Ctrl+P**, type a file name (for example model.py) and press Enter: it opens the file at once, so you never "
+        "have to search in the Explorer.",
+        "The code files do not show the results (VS Code does not run them). For results, switch to the notebook page "
+        "(results/kaggle/executed_notebook.html) or the report PDF (report/AI_Pictionary_Report.pdf).",
+        "Do not press Run in VS Code: training needs a GPU and hours. Only read and explain the code.",
     ])
     w.heading("Splitting the talk (group of 3)", level=2)
     w.bullets([

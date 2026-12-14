@@ -6,6 +6,7 @@ added to the code, the results stay valid, so we replace the code of every cell 
     python tools/refresh_executed_html.py        (needs: pip install nbformat pygments ipython_pygments_lexers)
 """
 
+import base64
 import re
 from pathlib import Path
 
@@ -32,5 +33,24 @@ for match, source in zip(blocks, code_cells):
     pieces += [page[last:match.start()], new]
     last = match.end()
 pieces.append(page[last:])
-HTML.write_text("".join(pieces), encoding="utf-8")
+page = "".join(pieces)
+
+# Make the page fully self-contained. The saved Kaggle page loads scripts and style sheets from kaggle.com
+# (the page viewer, jQuery, MathJax). Those files change or disappear, and they stopped the page from
+# scrolling when it was opened with an internet connection. The notebook only needs plain HTML.
+page = re.sub(r"<script\b[^>]*>.*?</script>", "", page, flags=re.S)
+page = re.sub(r"<link\b[^>]*>", "", page)
+page = page.replace("</head>", "<style>html, body { height: auto !important; overflow: visible !important; }</style>\n</head>", 1)
+
+# The plots were saved next to the Kaggle page as separate files (__results___files/...) that we do not have.
+# The notebook saved every plot it showed as results/<name>.png, in the same order, so embed those instead.
+PLOTS = ["data_samples", "data_distributions", "optimizers", "cpu_gpu", "gpu_usage",
+         "learning_curves", "confusion_matrix", "predictions", "improvement", "step_by_step"]
+tags = re.findall(r'<img src="__results___files/[^"]*"', page)
+assert len(tags) == len(PLOTS), f"{len(tags)} pictures in the page but {len(PLOTS)} plots known"
+for tag, name in zip(tags, PLOTS):
+    data = base64.b64encode((ROOT / "results" / f"{name}.png").read_bytes()).decode()
+    page = page.replace(tag, f'<img src="data:image/png;base64,{data}"', 1)
+
+HTML.write_text(page, encoding="utf-8")
 print(f"updated the code of {len(code_cells)} cells in {HTML}")
