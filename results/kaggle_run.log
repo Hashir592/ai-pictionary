@@ -1,0 +1,352 @@
+[{"stream_name":"stderr","time":6.649709208,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":6.649787552,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":6.649793554,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":6.649797182,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":7.207880214,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.207918477,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.2079239059999995,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.207928075,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":17.227073271,"data":"CPU           : Intel(R) Xeon(R) CPU @ 2.00GHz\n"}
+,{"stream_name":"stdout","time":17.227102719,"data":"CPU cores     : 4\n"}
+,{"stream_name":"stdout","time":17.227106776,"data":"GPU           : Tesla T4\n"}
+,{"stream_name":"stdout","time":17.227110008,"data":"Python        : 3.13.16\n"}
+,{"stream_name":"stdout","time":17.227113007,"data":"PyTorch       : 2.11.0+cu130\n"}
+,{"stream_name":"stdout","time":17.227116154,"data":"CUDA          : 13.0\n"}
+,{"stream_name":"stdout","time":17.227119378,"data":"NumPy         : 2.1.3\n"}
+,{"stream_name":"stdout","time":17.227122841,"data":"scikit-learn  : 1.6.1\n"}
+,{"stream_name":"stdout","time":17.227126446,"data":"\n"}
+,{"stream_name":"stdout","time":17.436108651,"data":"Mon Dec  7 21:42:13 2026       \n"}
+,{"stream_name":"stdout","time":17.43614065,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":17.436145431,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":17.436157099,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":17.43616141,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":17.436164844,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":17.436167978,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":17.436171215999998,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":17.436174909,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":17.43617926,"data":"| N/A   54C    P8             10W /   70W |       3MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":17.436183623,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":17.436188238,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":17.436192194,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":17.436195475,"data":"| N/A   48C    P8             10W /   70W |       3MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":17.436211225,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":17.436215216,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":17.436219109,"data":"\n"}
+,{"stream_name":"stdout","time":17.436222229,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":17.436225413,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":17.436229231,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":17.436233113,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":17.436236946,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":17.436240372,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":17.436245132,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":48.074507537,"data":"500,000 drawings, 100 categories, downloaded in 31 s\n"}
+,{"stream_name":"stdout","time":48.074540901,"data":"array shape: (500000, 128, 3) (drawings, points, x/y/pen_up)\n"}
+,{"stream_name":"stdout","time":51.707707023,"data":"{'total_drawings': 500000, 'median_points': 41.0, 'mean_points': 44.084548, 'percent_longer_than_limit': 0.3918, 'median_strokes': 4.0}\n"}
+,{"stream_name":"stdout","time":51.846983709,"data":"category: ambulance | points: 55\n"}
+,{"stream_name":"stdout","time":51.847011725,"data":"       x      y     dx     dy  pen_up\n"}
+,{"stream_name":"stdout","time":51.847021743,"data":"0  0.737  0.541  0.000  0.000     0.0\n"}
+,{"stream_name":"stdout","time":51.847024922,"data":"1  0.482  0.553 -0.255  0.012     0.0\n"}
+,{"stream_name":"stdout","time":51.847027783,"data":"2  0.498  0.549  0.016 -0.004     0.0\n"}
+,{"stream_name":"stdout","time":51.847030656,"data":"3  0.498  0.533  0.000 -0.016     0.0\n"}
+,{"stream_name":"stdout","time":51.847033398,"data":"4  0.502  0.275  0.004 -0.259     0.0\n"}
+,{"stream_name":"stdout","time":51.847036106,"data":"5  0.451  0.176 -0.051 -0.098     0.0\n"}
+,{"stream_name":"stdout","time":51.847038833,"data":"6  0.333  0.137 -0.118 -0.039     0.0\n"}
+,{"stream_name":"stdout","time":51.847041551,"data":"7  0.071  0.141 -0.263  0.004     0.0\n"}
+,{"stream_name":"stdout","time":52.485992498,"data":"{'train': 350000, 'validation': 75000, 'test': 75000}\n"}
+,{"stream_name":"stdout","time":53.676523843,"data":"SmallLSTM(\n"}
+,{"stream_name":"stdout","time":53.676574632,"data":"  (lstm): LSTM(5, 128, batch_first=True)\n"}
+,{"stream_name":"stdout","time":53.676581323,"data":"  (classifier): Linear(in_features=128, out_features=100, bias=True)\n"}
+,{"stream_name":"stdout","time":53.676586219,"data":")\n"}
+,{"stream_name":"stdout","time":53.676590671,"data":"parameters: 82,020 (trainable: 82,020)\n"}
+,{"stream_name":"stdout","time":53.676595183,"data":"\n"}
+,{"stream_name":"stdout","time":68.84777775,"data":"LSTM epoch  1/20 | train loss 3.463 acc  16.8% | val loss 2.672 acc  32.4% | 10 s\n"}
+,{"stream_name":"stdout","time":76.026325633,"data":"LSTM epoch  2/20 | train loss 2.171 acc  43.6% | val loss 1.775 acc  52.5% | 7 s\n"}
+,{"stream_name":"stdout","time":83.290600663,"data":"LSTM epoch  3/20 | train loss 1.547 acc  58.2% | val loss 1.359 acc  62.8% | 7 s\n"}
+,{"stream_name":"stdout","time":90.588547642,"data":"LSTM epoch  4/20 | train loss 1.218 acc  66.2% | val loss 1.113 acc  68.9% | 7 s\n"}
+,{"stream_name":"stdout","time":97.90714221,"data":"LSTM epoch  5/20 | train loss 1.009 acc  71.4% | val loss 0.955 acc  72.9% | 7 s\n"}
+,{"stream_name":"stdout","time":105.238001606,"data":"LSTM epoch  6/20 | train loss 0.873 acc  75.0% | val loss 0.850 acc  75.9% | 7 s\n"}
+,{"stream_name":"stdout","time":112.572986945,"data":"LSTM epoch  7/20 | train loss 0.778 acc  77.6% | val loss 0.765 acc  77.9% | 7 s\n"}
+,{"stream_name":"stdout","time":119.951559867,"data":"LSTM epoch  8/20 | train loss 0.708 acc  79.4% | val loss 0.723 acc  79.1% | 7 s\n"}
+,{"stream_name":"stdout","time":127.409279712,"data":"LSTM epoch  9/20 | train loss 0.654 acc  80.9% | val loss 0.674 acc  80.4% | 7 s\n"}
+,{"stream_name":"stdout","time":134.919714667,"data":"LSTM epoch 10/20 | train loss 0.613 acc  82.0% | val loss 0.649 acc  80.9% | 7 s\n"}
+,{"stream_name":"stdout","time":142.450560513,"data":"LSTM epoch 11/20 | train loss 0.579 acc  82.9% | val loss 0.624 acc  81.8% | 7 s\n"}
+,{"stream_name":"stdout","time":149.921091734,"data":"LSTM epoch 12/20 | train loss 0.551 acc  83.7% | val loss 0.603 acc  82.3% | 7 s\n"}
+,{"stream_name":"stdout","time":157.372044454,"data":"LSTM epoch 13/20 | train loss 0.529 acc  84.3% | val loss 0.595 acc  82.5% | 7 s\n"}
+,{"stream_name":"stdout","time":164.760670265,"data":"LSTM epoch 14/20 | train loss 0.510 acc  84.8% | val loss 0.581 acc  82.9% | 7 s\n"}
+,{"stream_name":"stdout","time":172.158790374,"data":"LSTM epoch 15/20 | train loss 0.495 acc  85.3% | val loss 0.572 acc  83.2% | 7 s\n"}
+,{"stream_name":"stdout","time":179.507877945,"data":"LSTM epoch 16/20 | train loss 0.482 acc  85.7% | val loss 0.568 acc  83.3% | 7 s\n"}
+,{"stream_name":"stdout","time":186.900615979,"data":"LSTM epoch 17/20 | train loss 0.472 acc  86.0% | val loss 0.564 acc  83.4% | 7 s\n"}
+,{"stream_name":"stdout","time":194.264415096,"data":"LSTM epoch 18/20 | train loss 0.465 acc  86.2% | val loss 0.562 acc  83.5% | 7 s\n"}
+,{"stream_name":"stdout","time":201.655189596,"data":"LSTM epoch 19/20 | train loss 0.461 acc  86.4% | val loss 0.561 acc  83.5% | 7 s\n"}
+,{"stream_name":"stdout","time":209.019652322,"data":"LSTM epoch 20/20 | train loss 0.458 acc  86.4% | val loss 0.561 acc  83.5% | 7 s\n"}
+,{"stream_name":"stdout","time":209.456041259,"data":"\n"}
+,{"stream_name":"stdout","time":209.456065451,"data":"Baseline TEST accuracy: 83.25% (top-3: 94.65%)\n"}
+,{"stream_name":"stdout","time":209.456071173,"data":"Guessing at random would give 1.00%\n"}
+,{"stream_name":"stdout","time":356.350307616,"data":"[search] SGD lr=0.1 epoch  1/1 | train loss 4.605 acc   1.0% | val loss 4.605 acc   1.3% | 143 s\n"}
+,{"stream_name":"stdout","time":503.42165779,"data":"[search] SGD lr=0.3 epoch  1/1 | train loss 4.604 acc   1.1% | val loss 4.602 acc   1.8% | 143 s\n"}
+,{"stream_name":"stdout","time":650.621028068,"data":"[search] SGD lr=1.0 epoch  1/1 | train loss 4.470 acc   2.6% | val loss 3.975 acc   8.4% | 143 s\n"}
+,{"stream_name":"stdout","time":797.836327047,"data":"[search] SGD + momentum lr=0.03 epoch  1/1 | train loss 4.604 acc   1.1% | val loss 4.603 acc   1.6% | 144 s\n"}
+,{"stream_name":"stdout","time":944.835056812,"data":"[search] SGD + momentum lr=0.1 epoch  1/1 | train loss 4.434 acc   2.7% | val loss 3.826 acc   9.6% | 143 s\n"}
+,{"stream_name":"stdout","time":1091.09404305,"data":"[search] SGD + momentum lr=0.3 epoch  1/1 | train loss 3.511 acc  18.0% | val loss 1.973 acc  47.9% | 143 s\n"}
+,{"stream_name":"stdout","time":1237.910570838,"data":"[search] Adam lr=0.0003 epoch  1/1 | train loss 3.610 acc  14.4% | val loss 3.011 acc  25.7% | 143 s\n"}
+,{"stream_name":"stdout","time":1384.622168472,"data":"[search] Adam lr=0.001 epoch  1/1 | train loss 3.151 acc  23.0% | val loss 2.316 acc  40.1% | 143 s\n"}
+,{"stream_name":"stdout","time":1531.443051451,"data":"[search] Adam lr=0.003 epoch  1/1 | train loss 2.516 acc  36.9% | val loss 1.157 acc  67.6% | 143 s\n"}
+,{"stream_name":"stdout","time":1531.44644165,"data":"\n"}
+,{"stream_name":"stdout","time":1531.446469811,"data":"     optimizer  learning_rate  val_loss  val_accuracy\n"}
+,{"stream_name":"stdout","time":1531.446476296,"data":"           SGD         0.1000    4.6045          1.32\n"}
+,{"stream_name":"stdout","time":1531.44648064,"data":"           SGD         0.3000    4.6025          1.80\n"}
+,{"stream_name":"stdout","time":1531.446484915,"data":"           SGD         1.0000    3.9745          8.38\n"}
+,{"stream_name":"stdout","time":1531.446489661,"data":"SGD + momentum         0.0300    4.6026          1.56\n"}
+,{"stream_name":"stdout","time":1531.446493956,"data":"SGD + momentum         0.1000    3.8255          9.61\n"}
+,{"stream_name":"stdout","time":1531.446498138,"data":"SGD + momentum         0.3000    1.9733         47.95\n"}
+,{"stream_name":"stdout","time":1531.446502914,"data":"          Adam         0.0003    3.0111         25.71\n"}
+,{"stream_name":"stdout","time":1531.446507599,"data":"          Adam         0.0010    2.3163         40.08\n"}
+,{"stream_name":"stdout","time":1531.446511856,"data":"          Adam         0.0030    1.1569         67.65\n"}
+,{"stream_name":"stdout","time":1531.446515698,"data":"\n"}
+,{"stream_name":"stdout","time":1531.446519716,"data":"chosen learning rates: {'SGD': 1.0, 'SGD + momentum': 0.3, 'Adam': 0.003}\n"}
+,{"stream_name":"stdout","time":1677.976537906,"data":"SGD epoch  1/10 | train loss 4.470 acc   2.6% | val loss 3.975 acc   8.4% | 143 s\n"}
+,{"stream_name":"stdout","time":1824.678491631,"data":"SGD epoch  2/10 | train loss 3.223 acc  21.6% | val loss 2.521 acc  36.7% | 143 s\n"}
+,{"stream_name":"stdout","time":1971.197798518,"data":"SGD epoch  3/10 | train loss 2.059 acc  46.6% | val loss 1.473 acc  60.4% | 143 s\n"}
+,{"stream_name":"stdout","time":2117.451577138,"data":"SGD epoch  4/10 | train loss 1.314 acc  64.0% | val loss 1.011 acc  71.8% | 143 s\n"}
+,{"stream_name":"stdout","time":2263.962805156,"data":"SGD epoch  5/10 | train loss 0.960 acc  72.9% | val loss 0.791 acc  77.5% | 143 s\n"}
+,{"stream_name":"stdout","time":2410.410926959,"data":"SGD epoch  6/10 | train loss 0.770 acc  77.8% | val loss 0.675 acc  80.3% | 143 s\n"}
+,{"stream_name":"stdout","time":2556.963157208,"data":"SGD epoch  7/10 | train loss 0.654 acc  81.0% | val loss 0.586 acc  82.8% | 143 s\n"}
+,{"stream_name":"stdout","time":2703.450194517,"data":"SGD epoch  8/10 | train loss 0.575 acc  83.0% | val loss 0.532 acc  84.2% | 143 s\n"}
+,{"stream_name":"stdout","time":2850.276195598,"data":"SGD epoch  9/10 | train loss 0.517 acc  84.6% | val loss 0.497 acc  85.2% | 143 s\n"}
+,{"stream_name":"stdout","time":2997.513808914,"data":"SGD epoch 10/10 | train loss 0.473 acc  85.7% | val loss 0.464 acc  86.0% | 144 s\n"}
+,{"stream_name":"stdout","time":2997.704752524,"data":"\n"}
+,{"stream_name":"stdout","time":3144.518131284,"data":"SGD + momentum epoch  1/10 | train loss 3.511 acc  18.0% | val loss 1.973 acc  47.9% | 143 s\n"}
+,{"stream_name":"stdout","time":3291.790236005,"data":"SGD + momentum epoch  2/10 | train loss 1.318 acc  63.9% | val loss 0.855 acc  75.6% | 144 s\n"}
+,{"stream_name":"stdout","time":3438.861509552,"data":"SGD + momentum epoch  3/10 | train loss 0.768 acc  77.8% | val loss 0.593 acc  82.7% | 143 s\n"}
+,{"stream_name":"stdout","time":3585.07671083,"data":"SGD + momentum epoch  4/10 | train loss 0.582 acc  82.8% | val loss 0.508 acc  85.0% | 143 s\n"}
+,{"stream_name":"stdout","time":3731.934001282,"data":"SGD + momentum epoch  5/10 | train loss 0.485 acc  85.4% | val loss 0.444 acc  86.7% | 143 s\n"}
+,{"stream_name":"stdout","time":3879.298719119,"data":"SGD + momentum epoch  6/10 | train loss 0.424 acc  87.1% | val loss 0.403 acc  87.7% | 144 s\n"}
+,{"stream_name":"stdout","time":4026.853601834,"data":"SGD + momentum epoch  7/10 | train loss 0.382 acc  88.2% | val loss 0.386 acc  88.2% | 144 s\n"}
+,{"stream_name":"stdout","time":4174.321775415,"data":"SGD + momentum epoch  8/10 | train loss 0.346 acc  89.3% | val loss 0.370 acc  88.6% | 144 s\n"}
+,{"stream_name":"stdout","time":4321.807163859,"data":"SGD + momentum epoch  9/10 | train loss 0.321 acc  90.0% | val loss 0.357 acc  89.1% | 144 s\n"}
+,{"stream_name":"stdout","time":4468.230576377,"data":"SGD + momentum epoch 10/10 | train loss 0.296 acc  90.6% | val loss 0.346 acc  89.4% | 143 s\n"}
+,{"stream_name":"stdout","time":4468.421709634,"data":"\n"}
+,{"stream_name":"stdout","time":4614.736327825,"data":"Adam epoch  1/10 | train loss 2.516 acc  36.9% | val loss 1.157 acc  67.6% | 143 s\n"}
+,{"stream_name":"stdout","time":4761.467955169,"data":"Adam epoch  2/10 | train loss 0.847 acc  75.8% | val loss 0.607 acc  82.2% | 143 s\n"}
+,{"stream_name":"stdout","time":4908.022965771,"data":"Adam epoch  3/10 | train loss 0.564 acc  83.3% | val loss 0.485 acc  85.4% | 143 s\n"}
+,{"stream_name":"stdout","time":5054.323021572,"data":"Adam epoch  4/10 | train loss 0.455 acc  86.2% | val loss 0.417 acc  87.3% | 143 s\n"}
+,{"stream_name":"stdout","time":5201.289226326,"data":"Adam epoch  5/10 | train loss 0.392 acc  87.9% | val loss 0.383 acc  88.2% | 143 s\n"}
+,{"stream_name":"stdout","time":5348.610656009,"data":"Adam epoch  6/10 | train loss 0.347 acc  89.2% | val loss 0.372 acc  88.5% | 144 s\n"}
+,{"stream_name":"stdout","time":5495.718824563,"data":"Adam epoch  7/10 | train loss 0.315 acc  90.1% | val loss 0.348 acc  89.3% | 143 s\n"}
+,{"stream_name":"stdout","time":5642.57123827,"data":"Adam epoch  8/10 | train loss 0.289 acc  90.8% | val loss 0.338 acc  89.5% | 143 s\n"}
+,{"stream_name":"stdout","time":5789.609975469,"data":"Adam epoch  9/10 | train loss 0.268 acc  91.4% | val loss 0.329 acc  89.7% | 143 s\n"}
+,{"stream_name":"stdout","time":5936.512427413,"data":"Adam epoch 10/10 | train loss 0.248 acc  92.0% | val loss 0.331 acc  89.7% | 143 s\n"}
+,{"stream_name":"stdout","time":5936.513375981,"data":"\n"}
+,{"stream_name":"stdout","time":5937.386050694,"data":"     optimizer  learning_rate  batch_size  epochs  final_train_loss  final_val_loss  final_val_accuracy  epochs_to_50_percent\n"}
+,{"stream_name":"stdout","time":5937.386087195,"data":"           SGD          1.000         512      10             0.473           0.464               86.03                     3\n"}
+,{"stream_name":"stdout","time":5937.386093798,"data":"SGD + momentum          0.300         512      10             0.296           0.346               89.37                     2\n"}
+,{"stream_name":"stdout","time":5937.386098839,"data":"          Adam          0.003         512      10             0.248           0.331               89.72                     1\n"}
+,{"stream_name":"stdout","time":6331.28993254,"data":"CPU: Intel(R) Xeon(R) CPU @ 2.00GHz (2 threads)\n"}
+,{"stream_name":"stdout","time":6331.289983385,"data":"GPU: Tesla T4\n"}
+,{"stream_name":"stdout","time":6331.289988619,"data":"PyTorch 2.11.0+cu130 | CUDA 13.0 \n"}
+,{"stream_name":"stdout","time":6331.289992897,"data":"\n"}
+,{"stream_name":"stdout","time":6331.289996935,"data":"      model  batch_size  steps          input  cpu_seconds  gpu_seconds  speedup\n"}
+,{"stream_name":"stdout","time":6331.290018367,"data":"     BiLSTM         256     20 128 points x 5       218.96         2.04    107.2\n"}
+,{"stream_name":"stdout","time":6331.290021354,"data":"Transformer         256     20 128 points x 5       117.69         3.19     36.9\n"}
+,{"stream_name":"stdout","time":6331.795674852,"data":"BiLSTM(\n"}
+,{"stream_name":"stdout","time":6331.795713327,"data":"  (lstm): LSTM(5, 192, num_layers=2, batch_first=True, dropout=0.2, bidirectional=True)\n"}
+,{"stream_name":"stdout","time":6331.795717297,"data":"  (dropout): Dropout(p=0.2, inplace=False)\n"}
+,{"stream_name":"stdout","time":6331.795719875,"data":"  (classifier): Linear(in_features=384, out_features=100, bias=True)\n"}
+,{"stream_name":"stdout","time":6331.795722257,"data":") \n"}
+,{"stream_name":"stdout","time":6331.795724377,"data":"\n"}
+,{"stream_name":"stdout","time":6478.336996662,"data":"BiLSTM epoch  1/20 | train loss 2.739 acc  31.9% | val loss 1.523 acc  58.8% | 143 s\n"}
+,{"stream_name":"stdout","time":6624.978286032,"data":"BiLSTM epoch  2/20 | train loss 1.113 acc  68.9% | val loss 0.749 acc  78.5% | 143 s\n"}
+,{"stream_name":"stdout","time":6771.617630736,"data":"BiLSTM epoch  3/20 | train loss 0.670 acc  80.4% | val loss 0.540 acc  84.0% | 143 s\n"}
+,{"stream_name":"stdout","time":6918.626683754,"data":"BiLSTM epoch  4/20 | train loss 0.511 acc  84.7% | val loss 0.455 acc  86.3% | 143 s\n"}
+,{"stream_name":"stdout","time":7065.452975124,"data":"BiLSTM epoch  5/20 | train loss 0.425 acc  87.0% | val loss 0.407 acc  87.6% | 143 s\n"}
+,{"stream_name":"stdout","time":7212.549740496,"data":"BiLSTM epoch  6/20 | train loss 0.368 acc  88.6% | val loss 0.384 acc  88.3% | 143 s\n"}
+,{"stream_name":"stdout","time":7359.354143841,"data":"BiLSTM epoch  7/20 | train loss 0.327 acc  89.8% | val loss 0.359 acc  88.9% | 143 s\n"}
+,{"stream_name":"stdout","time":7506.055332674,"data":"BiLSTM epoch  8/20 | train loss 0.289 acc  90.9% | val loss 0.346 acc  89.3% | 143 s\n"}
+,{"stream_name":"stdout","time":7652.959841547,"data":"BiLSTM epoch  9/20 | train loss 0.260 acc  91.8% | val loss 0.336 acc  89.7% | 143 s\n"}
+,{"stream_name":"stdout","time":7799.950483807,"data":"BiLSTM epoch 10/20 | train loss 0.231 acc  92.6% | val loss 0.329 acc  89.9% | 143 s\n"}
+,{"stream_name":"stdout","time":7947.248980928,"data":"BiLSTM epoch 11/20 | train loss 0.206 acc  93.4% | val loss 0.325 acc  90.1% | 144 s\n"}
+,{"stream_name":"stdout","time":8094.788964713,"data":"BiLSTM epoch 12/20 | train loss 0.184 acc  94.1% | val loss 0.322 acc  90.1% | 144 s\n"}
+,{"stream_name":"stdout","time":8242.218787015,"data":"BiLSTM epoch 13/20 | train loss 0.165 acc  94.7% | val loss 0.321 acc  90.3% | 144 s\n"}
+,{"stream_name":"stdout","time":8389.499048018,"data":"BiLSTM epoch 14/20 | train loss 0.146 acc  95.3% | val loss 0.321 acc  90.4% | 144 s\n"}
+,{"stream_name":"stdout","time":8537.068903874,"data":"BiLSTM epoch 15/20 | train loss 0.133 acc  95.8% | val loss 0.322 acc  90.5% | 144 s\n"}
+,{"stream_name":"stdout","time":8684.569373122,"data":"BiLSTM epoch 16/20 | train loss 0.121 acc  96.3% | val loss 0.322 acc  90.5% | 144 s\n"}
+,{"stream_name":"stdout","time":8831.962308763,"data":"BiLSTM epoch 17/20 | train loss 0.112 acc  96.6% | val loss 0.324 acc  90.4% | 144 s\n"}
+,{"stream_name":"stdout","time":8979.570059283,"data":"BiLSTM epoch 18/20 | train loss 0.106 acc  96.8% | val loss 0.324 acc  90.5% | 144 s\n"}
+,{"stream_name":"stdout","time":9127.079929939,"data":"BiLSTM epoch 19/20 | train loss 0.103 acc  97.0% | val loss 0.324 acc  90.5% | 144 s\n"}
+,{"stream_name":"stdout","time":9274.45285978,"data":"BiLSTM epoch 20/20 | train loss 0.100 acc  97.0% | val loss 0.324 acc  90.5% | 144 s\n"}
+,{"stream_name":"stdout","time":9276.350496088,"data":"\n"}
+,{"stream_name":"stdout","time":9276.350538703,"data":"StrokeTransformer(\n"}
+,{"stream_name":"stdout","time":9276.3505438,"data":"  (embed): Linear(in_features=5, out_features=192, bias=True)\n"}
+,{"stream_name":"stdout","time":9276.350547667,"data":"  (encoder): TransformerEncoder(\n"}
+,{"stream_name":"stdout","time":9276.350551449,"data":"    (layers): ModuleList(\n"}
+,{"stream_name":"stdout","time":9276.350555223,"data":"      (0-3): 4 x TransformerEncoderLayer(\n"}
+,{"stream_name":"stdout","time":9276.350558791,"data":"        (self_attn): MultiheadAttention(\n"}
+,{"stream_name":"stdout","time":9276.350562722,"data":"          (out_proj): NonDynamicallyQuantizableLinear(in_features=192, out_features=192, bias=True)\n"}
+,{"stream_name":"stdout","time":9276.35056677,"data":"        )\n"}
+,{"stream_name":"stdout","time":9276.350570752,"data":"        (linear1): Linear(in_features=192, out_features=384, bias=True)\n"}
+,{"stream_name":"stdout","time":9276.350575215,"data":"        (dropout): Dropout(p=0.1, inplace=False)\n"}
+,{"stream_name":"stdout","time":9276.350579375,"data":"        (linear2): Linear(in_features=384, out_features=192, bias=True)\n"}
+,{"stream_name":"stdout","time":9276.350583383,"data":"        (norm1): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n"}
+,{"stream_name":"stdout","time":9276.350587402,"data":"        (norm2): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n"}
+,{"stream_name":"stdout","time":9276.350590988,"data":"        (dropout1): Dropout(p=0.1, inplace=False)\n"}
+,{"stream_name":"stdout","time":9276.350594227,"data":"        (dropout2): Dropout(p=0.1, inplace=False)\n"}
+,{"stream_name":"stdout","time":9276.350597595,"data":"      )\n"}
+,{"stream_name":"stdout","time":9276.350600731,"data":"    )\n"}
+,{"stream_name":"stdout","time":9276.350603905,"data":"  )\n"}
+,{"stream_name":"stdout","time":9276.350607067,"data":"  (norm): LayerNorm((192,), eps=1e-05, elementwise_affine=True)\n"}
+,{"stream_name":"stdout","time":9276.350610433,"data":"  (classifier): Linear(in_features=192, out_features=100, bias=True)\n"}
+,{"stream_name":"stdout","time":9276.350613817,"data":") \n"}
+,{"stream_name":"stdout","time":9276.350634616,"data":"\n"}
+,{"stream_name":"stdout","time":9508.592041607,"data":"Transformer epoch  1/20 | train loss 1.985 acc  48.5% | val loss 1.022 acc  70.6% | 218 s\n"}
+,{"stream_name":"stdout","time":9740.962435423,"data":"Transformer epoch  2/20 | train loss 0.873 acc  74.4% | val loss 0.697 acc  79.4% | 218 s\n"}
+,{"stream_name":"stdout","time":9973.632653221,"data":"Transformer epoch  3/20 | train loss 0.666 acc  80.0% | val loss 0.575 acc  82.6% | 218 s\n"}
+,{"stream_name":"stdout","time":10206.274120957,"data":"Transformer epoch  4/20 | train loss 0.559 acc  82.9% | val loss 0.523 acc  84.0% | 218 s\n"}
+,{"stream_name":"stdout","time":10438.947896873,"data":"Transformer epoch  5/20 | train loss 0.492 acc  84.8% | val loss 0.478 acc  85.4% | 218 s\n"}
+,{"stream_name":"stdout","time":10671.847808073,"data":"Transformer epoch  6/20 | train loss 0.437 acc  86.4% | val loss 0.433 acc  86.6% | 218 s\n"}
+,{"stream_name":"stdout","time":10904.737221427,"data":"Transformer epoch  7/20 | train loss 0.396 acc  87.5% | val loss 0.409 acc  87.5% | 218 s\n"}
+,{"stream_name":"stdout","time":11137.537856006,"data":"Transformer epoch  8/20 | train loss 0.358 acc  88.6% | val loss 0.394 acc  87.9% | 218 s\n"}
+,{"stream_name":"stdout","time":11370.457601011,"data":"Transformer epoch  9/20 | train loss 0.324 acc  89.6% | val loss 0.368 acc  88.6% | 219 s\n"}
+,{"stream_name":"stdout","time":11603.357904427,"data":"Transformer epoch 10/20 | train loss 0.294 acc  90.5% | val loss 0.356 acc  89.0% | 218 s\n"}
+,{"stream_name":"stdout","time":11836.376210823,"data":"Transformer epoch 11/20 | train loss 0.268 acc  91.2% | val loss 0.346 acc  89.4% | 219 s\n"}
+,{"stream_name":"stdout","time":12069.369902038,"data":"Transformer epoch 12/20 | train loss 0.242 acc  92.0% | val loss 0.343 acc  89.6% | 219 s\n"}
+,{"stream_name":"stdout","time":12302.080383249,"data":"Transformer epoch 13/20 | train loss 0.219 acc  92.8% | val loss 0.341 acc  89.6% | 218 s\n"}
+,{"stream_name":"stdout","time":12534.872870442,"data":"Transformer epoch 14/20 | train loss 0.197 acc  93.5% | val loss 0.330 acc  90.1% | 218 s\n"}
+,{"stream_name":"stdout","time":12767.491997526,"data":"Transformer epoch 15/20 | train loss 0.177 acc  94.1% | val loss 0.327 acc  90.4% | 218 s\n"}
+,{"stream_name":"stdout","time":13000.530756982,"data":"Transformer epoch 16/20 | train loss 0.162 acc  94.6% | val loss 0.328 acc  90.4% | 219 s\n"}
+,{"stream_name":"stdout","time":13233.573547243,"data":"Transformer epoch 17/20 | train loss 0.149 acc  95.1% | val loss 0.328 acc  90.4% | 219 s\n"}
+,{"stream_name":"stdout","time":13466.281723156,"data":"Transformer epoch 18/20 | train loss 0.141 acc  95.4% | val loss 0.326 acc  90.4% | 218 s\n"}
+,{"stream_name":"stdout","time":13699.218100833,"data":"Transformer epoch 19/20 | train loss 0.134 acc  95.7% | val loss 0.325 acc  90.4% | 219 s\n"}
+,{"stream_name":"stdout","time":13932.158017104,"data":"Transformer epoch 20/20 | train loss 0.132 acc  95.7% | val loss 0.326 acc  90.4% | 218 s\n"}
+,{"stream_name":"stdout","time":13932.812101945,"data":"\n"}
+,{"stream_name":"stdout","time":13933.440003367,"data":"Tue Dec  8 00:16:53 2026       \n"}
+,{"stream_name":"stdout","time":13933.440046297,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":13933.440052586,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":13933.440058672,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":13933.440063604,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":13933.440068467,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":13933.44007285,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":13933.4400772,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":13933.440081949,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":13933.440086209,"data":"| N/A   77C    P0             68W /   70W |    7379MiB /  15360MiB |    100%      Default |\n"}
+,{"stream_name":"stdout","time":13933.440090381,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":13933.440094278,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":13933.440098396,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":13933.4401032,"data":"| N/A   38C    P8             10W /   70W |       3MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":13933.440107985,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":13933.440112068,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":13933.44012864,"data":"\n"}
+,{"stream_name":"stdout","time":13933.440131841,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":13933.440135078,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":13933.440138308,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":13933.440142243,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":13933.440146202,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":13933.440149741,"data":"|    0   N/A  N/A              24      C   /usr/bin/python3                       7376MiB |\n"}
+,{"stream_name":"stdout","time":13933.440154822,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":13933.440158343,"data":"{'BiLSTM': {'mean_percent': 97.81900138696255, 'max_percent': 99.0, 'peak_memory_mb': 1129.143808}, 'Transformer': {'mean_percent': 99.95225580376697, 'max_percent': 100.0, 'peak_memory_mb': 3303.097856}}\n"}
+,{"stream_name":"stdout","time":13969.033715854,"data":"      model  total_parameters  trainable_parameters  val_accuracy  test_accuracy  test_top3  macro_f1  seconds_per_epoch  cpu_ms_per_drawing\n"}
+,{"stream_name":"stdout","time":13969.033756249,"data":"       LSTM             82020                 82020         83.51          83.25      94.65     83.17                7.1                 2.0\n"}
+,{"stream_name":"stdout","time":13969.033762507,"data":"     BiLSTM           1231972               1231972         90.51          90.31      97.78     90.29              143.4                 8.6\n"}
+,{"stream_name":"stdout","time":13969.033771724,"data":"Transformer           1233508               1233508         90.43          90.23      97.74     90.17              218.4                 5.3\n"}
+,{"stream_name":"stdout","time":14023.334438177,"data":"      model  train_accuracy  val_accuracy  test_accuracy  train_minus_test\n"}
+,{"stream_name":"stdout","time":14023.334474872,"data":"       LSTM           86.28         83.51          83.25              3.03\n"}
+,{"stream_name":"stdout","time":14023.334480261,"data":"     BiLSTM           98.40         90.51          90.31              8.09\n"}
+,{"stream_name":"stdout","time":14023.33448482,"data":"Transformer           97.03         90.43          90.23              6.81\n"}
+,{"stream_name":"stdout","time":14023.520609966,"data":"best model on validation: BiLSTM\n"}
+,{"stream_name":"stdout","time":14027.388225098,"data":"Most common mistakes:\n"}
+,{"stream_name":"stdout","time":14027.388260957,"data":"       true  guessed_as  times  percent_of_true\n"}
+,{"stream_name":"stdout","time":14027.38826718,"data":"        cup  coffee cup    176             23.5\n"}
+,{"stream_name":"stdout","time":14027.388271588,"data":" coffee cup         cup    129             17.2\n"}
+,{"stream_name":"stdout","time":14027.388276141,"data":"       face smiley face    106             14.1\n"}
+,{"stream_name":"stdout","time":14027.388280979,"data":"       bird        duck    102             13.6\n"}
+,{"stream_name":"stdout","time":14027.388285103,"data":"smiley face        face     89             11.9\n"}
+,{"stream_name":"stdout","time":14027.388290108,"data":"       duck        bird     86             11.5\n"}
+,{"stream_name":"stdout","time":14027.38829496,"data":"      shark     dolphin     65              8.7\n"}
+,{"stream_name":"stdout","time":14027.388312569,"data":"     hammer         axe     63              8.4\n"}
+,{"stream_name":"stdout","time":14027.388316778,"data":"    dolphin       shark     57              7.6\n"}
+,{"stream_name":"stdout","time":14027.388321172,"data":"        dog       horse     55              7.3\n"}
+,{"stream_name":"stdout","time":14027.388324902,"data":"\n"}
+,{"stream_name":"stdout","time":14027.388328975,"data":"   hardest  accuracy    easiest  accuracy \n"}
+,{"stream_name":"stdout","time":14027.388332466,"data":"       dog      59.6     ladder       99.1\n"}
+,{"stream_name":"stdout","time":14027.388335969,"data":"      bird      64.9  hamburger       98.3\n"}
+,{"stream_name":"stdout","time":14027.388339564,"data":"      frog      66.7   envelope       97.6\n"}
+,{"stream_name":"stdout","time":14027.388343206,"data":"       cup      70.0      pants       97.5\n"}
+,{"stream_name":"stdout","time":14027.388346826,"data":"    dragon      72.4   sailboat       97.5\n"}
+,{"stream_name":"stdout","time":14027.388350829,"data":"      duck      75.9 headphones       97.5\n"}
+,{"stream_name":"stdout","time":14027.388355613,"data":"coffee cup      77.9    snowman       96.9\n"}
+,{"stream_name":"stdout","time":14027.388359642,"data":"   dolphin      78.5       door       96.5\n"}
+,{"stream_name":"stdout","time":14155.333804584,"data":"improved epoch  1/20 | train loss 3.034 acc  27.2% | val loss 1.470 acc  61.5% | 124 s\n"}
+,{"stream_name":"stdout","time":14283.080555958,"data":"improved epoch  2/20 | train loss 1.702 acc  55.8% | val loss 0.832 acc  77.3% | 124 s\n"}
+,{"stream_name":"stdout","time":14410.519063589,"data":"improved epoch  3/20 | train loss 1.318 acc  64.7% | val loss 0.600 acc  82.9% | 124 s\n"}
+,{"stream_name":"stdout","time":14537.883964475,"data":"improved epoch  4/20 | train loss 1.155 acc  68.6% | val loss 0.515 acc  85.2% | 124 s\n"}
+,{"stream_name":"stdout","time":14665.264026031,"data":"improved epoch  5/20 | train loss 1.060 acc  71.0% | val loss 0.463 acc  86.4% | 124 s\n"}
+,{"stream_name":"stdout","time":14792.497923117,"data":"improved epoch  6/20 | train loss 1.001 acc  72.5% | val loss 0.430 acc  87.1% | 124 s\n"}
+,{"stream_name":"stdout","time":14919.877450075,"data":"improved epoch  7/20 | train loss 0.949 acc  73.7% | val loss 0.395 acc  88.1% | 124 s\n"}
+,{"stream_name":"stdout","time":15047.251224242,"data":"improved epoch  8/20 | train loss 0.915 acc  74.6% | val loss 0.374 acc  88.8% | 124 s\n"}
+,{"stream_name":"stdout","time":15174.702716502,"data":"improved epoch  9/20 | train loss 0.883 acc  75.4% | val loss 0.362 acc  89.0% | 124 s\n"}
+,{"stream_name":"stdout","time":15302.143322521,"data":"improved epoch 10/20 | train loss 0.855 acc  76.1% | val loss 0.346 acc  89.4% | 124 s\n"}
+,{"stream_name":"stdout","time":15429.552622303,"data":"improved epoch 11/20 | train loss 0.831 acc  76.8% | val loss 0.341 acc  89.6% | 124 s\n"}
+,{"stream_name":"stdout","time":15556.937287648,"data":"improved epoch 12/20 | train loss 0.808 acc  77.5% | val loss 0.336 acc  89.7% | 124 s\n"}
+,{"stream_name":"stdout","time":15684.418505522,"data":"improved epoch 13/20 | train loss 0.788 acc  77.9% | val loss 0.325 acc  90.0% | 124 s\n"}
+,{"stream_name":"stdout","time":15811.380901037,"data":"improved epoch 14/20 | train loss 0.776 acc  78.2% | val loss 0.325 acc  90.1% | 123 s\n"}
+,{"stream_name":"stdout","time":15938.631979095,"data":"improved epoch 15/20 | train loss 0.761 acc  78.7% | val loss 0.320 acc  90.3% | 124 s\n"}
+,{"stream_name":"stdout","time":16065.822906461,"data":"improved epoch 16/20 | train loss 0.750 acc  79.0% | val loss 0.317 acc  90.3% | 124 s\n"}
+,{"stream_name":"stdout","time":16193.089408034,"data":"improved epoch 17/20 | train loss 0.737 acc  79.4% | val loss 0.315 acc  90.4% | 124 s\n"}
+,{"stream_name":"stdout","time":16320.494272295,"data":"improved epoch 18/20 | train loss 0.733 acc  79.5% | val loss 0.314 acc  90.4% | 124 s\n"}
+,{"stream_name":"stdout","time":16448.19833095,"data":"improved epoch 19/20 | train loss 0.725 acc  79.8% | val loss 0.313 acc  90.5% | 124 s\n"}
+,{"stream_name":"stdout","time":16575.721056056,"data":"improved epoch 20/20 | train loss 0.726 acc  79.8% | val loss 0.313 acc  90.4% | 124 s\n"}
+,{"stream_name":"stdout","time":16594.648040077,"data":"drawn  before_accuracy  after_accuracy  change  before_top3  after_top3\n"}
+,{"stream_name":"stdout","time":16594.648083574,"data":"  25%             7.34           30.87   23.53        17.45       54.77\n"}
+,{"stream_name":"stdout","time":16594.64809042,"data":"  50%            32.39           61.93   29.55        54.88       82.82\n"}
+,{"stream_name":"stdout","time":16594.648095742,"data":"  75%            73.33           82.82    9.49        89.75       94.81\n"}
+,{"stream_name":"stdout","time":16594.648100031,"data":" 100%            90.31           90.26   -0.05        97.78       97.59\n"}
+,{"stream_name":"stdout","time":16633.682995365,"data":"files saved:\n"}
+,{"stream_name":"stdout","time":16633.683032955,"data":"  __notebook__.ipynb                   1217.6 KB\n"}
+,{"stream_name":"stdout","time":16633.683039552,"data":"  bilstm.pt                            4815.8 KB\n"}
+,{"stream_name":"stdout","time":16633.683044105,"data":"  comparison.csv                          0.3 KB\n"}
+,{"stream_name":"stdout","time":16633.683048373,"data":"  confused_pairs.csv                      0.2 KB\n"}
+,{"stream_name":"stdout","time":16633.683052657,"data":"  confusion_matrix.png                   42.5 KB\n"}
+,{"stream_name":"stdout","time":16633.683057135,"data":"  cpu_gpu.csv                             0.2 KB\n"}
+,{"stream_name":"stdout","time":16633.683061971,"data":"  cpu_gpu.png                            28.1 KB\n"}
+,{"stream_name":"stdout","time":16633.683066421,"data":"  data_distributions.png                 58.2 KB\n"}
+,{"stream_name":"stdout","time":16633.683070966,"data":"  data_samples.png                      450.8 KB\n"}
+,{"stream_name":"stdout","time":16633.683075398,"data":"  demo_checks.json                      308.8 KB\n"}
+,{"stream_name":"stdout","time":16633.683080024,"data":"  generalisation.csv                      0.2 KB\n"}
+,{"stream_name":"stdout","time":16633.683084366,"data":"  gpu_usage.png                          40.5 KB\n"}
+,{"stream_name":"stdout","time":16633.683089294,"data":"  hardest_easiest.csv                     0.2 KB\n"}
+,{"stream_name":"stdout","time":16633.683094016,"data":"  improved.pt                          4815.9 KB\n"}
+,{"stream_name":"stdout","time":16633.683098317,"data":"  improvement.csv                         0.2 KB\n"}
+,{"stream_name":"stdout","time":16633.68310274,"data":"  improvement.png                        57.3 KB\n"}
+,{"stream_name":"stdout","time":16633.683107375,"data":"  labels.json                             1.1 KB\n"}
+,{"stream_name":"stdout","time":16633.683111733,"data":"  learning_curves.png                   143.9 KB\n"}
+,{"stream_name":"stdout","time":16633.6831166,"data":"  lr_search.csv                           0.3 KB\n"}
+,{"stream_name":"stdout","time":16633.683121234,"data":"  lstm.pt                               322.7 KB\n"}
+,{"stream_name":"stdout","time":16633.683125642,"data":"  normal.pt                            4815.8 KB\n"}
+,{"stream_name":"stdout","time":16633.68313029,"data":"  nvidia_smi_during_training.txt          2.0 KB\n"}
+,{"stream_name":"stdout","time":16633.683134569,"data":"  optimizers.csv                          0.2 KB\n"}
+,{"stream_name":"stdout","time":16633.683170237,"data":"  optimizers.png                        106.4 KB\n"}
+,{"stream_name":"stdout","time":16633.683188497,"data":"  predictions.png                       144.5 KB\n"}
+,{"stream_name":"stdout","time":16633.683193167,"data":"  results.json                           35.8 KB\n"}
+,{"stream_name":"stdout","time":16633.683197291,"data":"  step_by_step.png                      152.2 KB\n"}
+,{"stream_name":"stdout","time":16633.683201342,"data":"  transformer.pt                       4838.3 KB\n"}
+,{"stream_name":"stdout","time":16633.683204894,"data":"\n"}
+,{"stream_name":"stdout","time":16633.683208343,"data":"DONE\n"}
+,{"stream_name":"stderr","time":16639.241984711,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":16639.242020955,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":16639.383413595,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":16639.383467753,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":16640.105644055,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":16640.229902461,"data":"[NbConvertApp] Writing 1238372 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":16642.758833739,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":16643.501320661,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":16643.501352229,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":16643.501692169,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":16643.501890943,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":16643.502230603,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":16643.502452063,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":16643.502612293,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":16643.50282983,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":16643.502990451,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":16643.503222168,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":16643.503414086,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":16643.503702236,"data":"[NbConvertApp] Writing 560193 bytes to __results__.html\n"}
+]

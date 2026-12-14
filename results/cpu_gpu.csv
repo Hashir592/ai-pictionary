@@ -1,0 +1,3 @@
+model,batch_size,steps,input,cpu_seconds,gpu_seconds,speedup
+BiLSTM,256,20,128 points x 5,218.96,2.04,107.2
+Transformer,256,20,128 points x 5,117.69,3.19,36.9

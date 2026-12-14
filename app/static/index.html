@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Pictionary</title>
+<style>
+  :root { --ink:#1d2433; --soft:#667085; --line:#e4e7ee; --paper:#fff; --bg:#f4f6fb; --blue:#3b5bdb; --grey:#98a2b3; --green:#12805c; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font:15px/1.45 "Segoe UI", system-ui, sans-serif; background:var(--bg); color:var(--ink); padding:14px; }
+  header { max-width:1100px; margin:0 auto 14px; display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; }
+  h1 { font-size:26px; letter-spacing:-0.5px; }
+  header p { color:var(--soft); }
+  main { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:clamp(380px, calc(100vh - 215px), 560px) 1fr; gap:16px; align-items:start; }
+  @media (max-width:860px) { main { grid-template-columns:1fr; } }
+  .card { background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:14px; box-shadow:0 2px 10px rgba(30,40,70,.05); }
+  #banner { min-height:46px; display:flex; align-items:center; justify-content:center; text-align:center; border-radius:10px; background:#eef2ff; font-size:18px; font-weight:600; margin-bottom:10px; padding:6px 10px; }
+  #banner.win { background:#d9f6ea; color:var(--green); }
+  #banner.lose { background:#fde8e8; color:#b42318; }
+  #board { width:100%; aspect-ratio:1; border:2px dashed var(--line); border-radius:12px; background:#fff; cursor:crosshair; touch-action:none; display:block; }
+  .buttons { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  button { font:inherit; font-weight:600; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:9px; padding:8px 11px; font-size:14px; cursor:pointer; white-space:nowrap; }
+  button:hover { border-color:var(--blue); }
+  button.primary { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .side { display:grid; gap:12px; }
+  h2 { font-size:15px; margin-bottom:2px; }
+  .sub { color:var(--soft); font-size:12.5px; margin-bottom:8px; }
+  .row { display:grid; grid-template-columns:118px 1fr 50px; align-items:center; gap:8px; margin:5px 0; }
+  .name { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .track { background:#eef0f5; border-radius:6px; height:13px; overflow:hidden; }
+  .bar { height:100%; background:var(--grey); border-radius:6px; transition:width .18s ease; }
+  .improved .bar { background:var(--blue); }
+  .row:first-child .name { font-weight:700; font-size:17px; }
+  .row.hit .name { color:var(--green); }
+  .row.hit .bar { background:var(--green); }
+  .percent { text-align:right; font-variant-numeric:tabular-nums; color:var(--soft); }
+  .empty { color:var(--soft); padding:22px 0; text-align:center; }
+  .seen { display:flex; gap:12px; align-items:center; }
+  #seen { width:110px; height:110px; border:1px solid var(--line); border-radius:8px; flex:none; }
+  details { max-width:1100px; margin:16px auto 0; }
+  summary { cursor:pointer; font-weight:600; }
+  #words { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  #words span { background:#fff; border:1px solid var(--line); border-radius:20px; padding:3px 10px; font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>✏️ AI Pictionary</h1>
+  <p id="about">Draw something and watch the AI guess while you draw.</p>
+</header>
+
+<main>
+  <section class="card">
+    <div id="banner">Draw anything from the list below</div>
+    <canvas id="board" width="640" height="640" aria-label="Drawing board"></canvas>
+    <div class="buttons">
+      <button class="primary" id="play">🎯 Play: draw a word</button>
+      <button id="replay">▶ Watch an example</button>
+      <button id="undo">↶ Undo</button>
+      <button id="clear">🗑 Clear</button>
+    </div>
+  </section>
+
+  <section class="side">
+    <div class="card improved">
+      <h2>Improved model</h2>
+      <div class="sub">Also trained on half-finished drawings</div>
+      <div id="improved"><div class="empty">Waiting for your drawing…</div></div>
+    </div>
+    <div class="card">
+      <h2>Normal model</h2>
+      <div class="sub">Trained on finished drawings only</div>
+      <div id="normal"><div class="empty">Waiting for your drawing…</div></div>
+    </div>
+    <div class="card seen">
+      <canvas id="seen" width="220" height="220" aria-label="Points the model receives"></canvas>
+      <div>
+        <h2>What the AI actually sees</h2>
+        <div class="sub" id="count">0 points in order, not a picture</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<details>
+  <summary>Things the AI knows (<span id="total">0</span>)</summary>
+  <div id="words"></div>
+</details>
+
+<script>
+const board = document.getElementById("board");
+const pen = board.getContext("2d");
+const seen = document.getElementById("seen").getContext("2d");
+const banner = document.getElementById("banner");
+
+let strokes = [];          // [[xs, ys], ...] in canvas pixels
+let drawing = false;
+let target = null;         // word to draw in game mode
+let roundStarted = 0;
+let timer = null, secondsLeft = 0, score = 0, rounds = 0;
+let replaying = 0;         // id of the running example animation
+let version = 0;           // ignores answers that arrive late
+let busy = false, again = false;
+let categories = [];
+
+function redraw() {
+  pen.clearRect(0, 0, board.width, board.height);
+  pen.lineWidth = 6; pen.lineCap = "round"; pen.lineJoin = "round"; pen.strokeStyle = "#1d2433";
+  for (const [xs, ys] of strokes) {
+    pen.beginPath();
+    pen.moveTo(xs[0], ys[0]);
+    for (let i = 1; i < xs.length; i++) pen.lineTo(xs[i], ys[i]);
+    if (xs.length === 1) pen.lineTo(xs[0] + 0.1, ys[0]);
+    pen.stroke();
+  }
+}
+
+function drawSeen(simple) {
+  seen.clearRect(0, 0, 220, 220);
+  let total = 0;
+  const at = v => 14 + v * 192 / 255;
+  for (const [xs, ys] of simple) {
+    seen.strokeStyle = "#98a2b3"; seen.lineWidth = 2;
+    seen.beginPath();
+    xs.forEach((x, i) => i ? seen.lineTo(at(x), at(ys[i])) : seen.moveTo(at(x), at(ys[i])));
+    seen.stroke();
+    seen.fillStyle = "#3b5bdb";
+    xs.forEach((x, i) => { seen.beginPath(); seen.arc(at(x), at(ys[i]), 3.2, 0, 7); seen.fill(); });
+    total += xs.length;
+  }
+  document.getElementById("count").textContent = total + " points in order, not a picture";
+}
+
+function showGuesses(id, guesses) {
+  const box = document.getElementById(id);
+  if (!guesses.length) { box.innerHTML = '<div class="empty">Waiting for your drawing…</div>'; return; }
+  box.replaceChildren(...guesses.map(g => {
+    const row = document.createElement("div");
+    row.className = "row" + (g.label === target ? " hit" : "");
+    row.innerHTML = '<span class="name"></span><div class="track"><div class="bar"></div></div><span class="percent"></span>';
+    row.querySelector(".name").textContent = g.label;
+    row.querySelector(".bar").style.width = g.percent + "%";
+    row.querySelector(".percent").textContent = g.percent.toFixed(0) + "%";
+    return row;
+  }));
+}
+
+async function guess() {
+  if (busy) { again = true; return; }       // one request at a time
+  if (!strokes.length) return;
+  busy = true;
+  const asked = version;
+  try {
+    const response = await fetch("/predict", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ strokes })
+    });
+    const data = await response.json();
+    if (asked === version && response.ok) {
+      showGuesses("improved", data.improved);
+      showGuesses("normal", data.normal);
+      drawSeen(data.strokes);
+      checkWin(data.improved);
+    }
+  } catch (error) {
+    banner.textContent = "Cannot reach the server. Is app/server.py still running?";
+  }
+  busy = false;
+  if (again) { again = false; guess(); }
+}
+
+function reset() {
+  version++;
+  replaying++;
+  strokes = [];
+  drawing = false;
+  redraw(); drawSeen([]);
+  showGuesses("improved", []); showGuesses("normal", []);
+}
+
+function say(text, kind = "") { banner.textContent = text; banner.className = kind; }
+
+function stopGame() { clearInterval(timer); timer = null; target = null; }
+
+function startGame() {
+  stopGame(); reset();
+  target = categories[Math.floor(Math.random() * categories.length)];
+  secondsLeft = 20; rounds++;
+  roundStarted = Date.now();
+  const tell = () => say(`Draw: ${target.toUpperCase()}  ·  ${secondsLeft}s  ·  score ${score}/${rounds - 1}`);
+  tell();
+  timer = setInterval(() => {
+    secondsLeft--;
+    if (secondsLeft <= 0) {
+      const word = target;
+      stopGame();
+      say(`Time is up! It was "${word}". Score ${score}/${rounds}`, "lose");
+    } else tell();
+  }, 1000);
+}
+
+function checkWin(guesses) {
+  if (!timer || !guesses.length) return;
+  if (guesses[0].label === target) {
+    score++;
+    const word = target;
+    clearInterval(timer); timer = null;
+    const took = ((Date.now() - roundStarted) / 1000).toFixed(1);
+    say(`🎉 The AI got "${word}" in ${took}s! Score ${score}/${rounds}`, "win");
+  }
+}
+
+async function watchExample() {
+  stopGame(); reset();
+  const id = replaying;
+  const response = await fetch("/example");
+  if (!response.ok) return say("No examples found in the models folder.");
+  const example = await response.json();
+  say(`Replaying a real test drawing of: ${example.label.toUpperCase()}`);
+  const at = v => 50 + v * 540 / 255;
+  const pause = ms => new Promise(done => setTimeout(done, ms));
+  for (const [xs, ys] of example.strokes) {
+    strokes.push([[at(xs[0])], [at(ys[0])]]);
+    for (let i = 1; i < xs.length; i++) {
+      const steps = 6;
+      for (let s = 1; s <= steps; s++) {
+        if (id !== replaying) return;
+        const stroke = strokes[strokes.length - 1];
+        stroke[0].push(at(xs[i - 1] + (xs[i] - xs[i - 1]) * s / steps));
+        stroke[1].push(at(ys[i - 1] + (ys[i] - ys[i - 1]) * s / steps));
+        redraw();
+        await pause(14);
+      }
+      guess();
+    }
+    await pause(150);
+  }
+  guess();
+}
+
+function position(event) {
+  const box = board.getBoundingClientRect();
+  return [(event.clientX - box.left) * board.width / box.width, (event.clientY - box.top) * board.height / box.height];
+}
+
+let lastAsk = 0;
+board.addEventListener("pointerdown", event => {
+  replaying++;
+  board.setPointerCapture(event.pointerId);
+  drawing = true;
+  const [x, y] = position(event);
+  strokes.push([[x], [y]]);
+  redraw();
+});
+board.addEventListener("pointermove", event => {
+  if (!drawing) return;
+  const [x, y] = position(event);
+  const stroke = strokes[strokes.length - 1];
+  stroke[0].push(x); stroke[1].push(y);
+  redraw();
+  if (Date.now() - lastAsk > 250) { lastAsk = Date.now(); guess(); }
+});
+function release() { if (drawing) { drawing = false; guess(); } }
+board.addEventListener("pointerup", release);
+board.addEventListener("pointercancel", release);
+
+document.getElementById("clear").onclick = () => { stopGame(); reset(); say("Draw anything from the list below"); };
+document.getElementById("undo").onclick = () => {
+  version++; replaying++;
+  strokes.pop(); redraw();
+  if (strokes.length) guess(); else { drawSeen([]); showGuesses("improved", []); showGuesses("normal", []); }
+};
+document.getElementById("play").onclick = startGame;
+document.getElementById("replay").onclick = watchExample;
+
+fetch("/info").then(r => r.json()).then(info => {
+  categories = info.categories;
+  document.getElementById("total").textContent = categories.length;
+  document.getElementById("about").textContent =
+    `${info.models.improved} model · ${(info.parameters.improved / 1e6).toFixed(2)} million parameters · runs on this laptop`;
+  document.getElementById("words").replaceChildren(...[...categories].sort().map(word => {
+    const chip = document.createElement("span");
+    chip.textContent = word;
+    return chip;
+  }));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Created by run.py on the first start (about 1 GB), never commit it
+.venv/
+__pycache__/
+*.pyc
+
+# Local sign-in and editor files
+.kaggle/
+kaggle.json
+credentials.json
+.claude/
+.vscode/
+.idea/
+*.log.tmp

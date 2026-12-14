@@ -1,0 +1,4 @@
+# Needed to run the demo and the tests (Python 3.10 or newer)
+torch>=2.4
+numpy>=1.26
+flask>=3.0

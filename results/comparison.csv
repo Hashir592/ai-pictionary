@@ -1,0 +1,4 @@
+model,total_parameters,trainable_parameters,val_accuracy,test_accuracy,test_top3,macro_f1,seconds_per_epoch,cpu_ms_per_drawing
+LSTM,82020,82020,83.51,83.25,94.65,83.17,7.1,2.0
+BiLSTM,1231972,1231972,90.51,90.31,97.78,90.29,143.4,8.6
+Transformer,1233508,1233508,90.43,90.23,97.74,90.17,218.4,5.3
